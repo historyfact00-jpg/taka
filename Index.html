@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Takaincomexx - Earn Money</title>
+    <style>
+        :root {
+            --primary: #6c5ce7;
+            --secondary: #a29bfe;
+            --accent: #00cec9;
+            --dark: #2d3436;
+            --light: #f5f6fa;
+            --success: #00b894;
+            --warning: #fdcb6e;
+            --danger: #d63031;
+            --text: #2d3436;
+            --text-light: #636e72;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+        
+        body {
+            background-color: var(--light);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 1.2rem 1rem;
+            text-align: center;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 0.3rem;
+        }
+        
+        .tagline {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        
+        nav {
+            display: flex;
+            background-color: white;
+            padding: 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .nav-btn {
+            flex: 1;
+            padding: 1rem 0.5rem;
+            border: none;
+            background: none;
+            color: var(--text-light);
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+        }
+        
+        .nav-btn.active {
+            color: var(--primary);
+            border-bottom: 3px solid var(--primary);
+        }
+        
+        .nav-btn i {
+            margin-right: 5px;
+        }
+        
+        main {
+            flex: 1;
+            padding: 1.5rem 1rem;
+            max-width: 600px;
+            margin: 0 auto;
+            width: 100%;
+        }
+        
+        .page {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.2rem;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.03);
+            border: 1px solid rgba(0, 0, 0, 0.03);
+        }
+        
+        .card-title {
+            font-size: 1.3rem;
+            margin-bottom: 1.2rem;
+            color: var(--primary);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+        }
+        
+        .card-title i {
+            margin-right: 10px;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .stat-card {
+            background: white;
+            border-radius: 10px;
+            padding: 1.2rem;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .stat-value {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.3rem;
+            line-height: 1;
+        }
+        
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 1rem 1.5rem;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            width: 100%;
+            margin: 0.7rem 0;
+            box-shadow: 0 4px 10px rgba(108, 92, 231, 0.3);
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(108, 92, 231, 0.4);
+        }
+        
+        .btn-secondary {
+            background: var(--secondary);
+            box-shadow: 0 4px 10px rgba(162, 155, 254, 0.3);
+        }
+        
+        .btn-success {
+            background: var(--success);
+            box-shadow: 0 4px 10px rgba(0, 184, 148, 0.3);
+        }
+        
+        .btn-warning {
+            background: var(--warning);
+            color: var(--dark);
+            box-shadow: 0 4px 10px rgba(253, 203, 110, 0.3);
+        }
+        
+        .btn-danger {
+            background: var(--danger);
+            box-shadow: 0 4px 10px rgba(214, 48, 49, 0.3);
+        }
+        
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 0.6rem;
+            font-weight: 600;
+            color: var(--text);
+            font-size: 0.95rem;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 0.9rem;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border 0.3s ease;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+        
+        .ad-container {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            text-align: center;
+            min-height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            border: 1px dashed #ddd;
+        }
+        
+        .ad-container p {
+            margin-top: 10px;
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+        
+        .referral-box {
+            background: #f0f4ff;
+            border: 1px dashed var(--primary);
+            padding: 1.2rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+            word-break: break-all;
+            text-align: center;
+            font-weight: 500;
+        }
+        
+        .history-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.8rem 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .history-item:last-child {
+            border-bottom: none;
+        }
+        
+        .history-amount {
+            font-weight: 600;
+        }
+        
+        .history-status {
+            padding: 0.3rem 0.6rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .status-pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+        
+        .status-completed {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .status-failed {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 1.2rem;
+            font-size: 0.8rem;
+            color: var(--text-light);
+            background: white;
+        }
+        
+        .alert {
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+        
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .alert-error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        @media (max-width: 480px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .card {
+                padding: 1.2rem;
+            }
+            
+            .stat-value {
+                font-size: 1.4rem;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="logo">Takaincomexx</div>
+        <div class="tagline">Earn money by watching ads & referrals</div>
+    </header>
+    
+    <nav>
+        <button class="nav-btn active" data-page="home">
+            <i class="fas fa-home"></i> Home
+        </button>
+        <button class="nav-btn" data-page="withdraw">
+            <i class="fas fa-wallet"></i> Withdraw
+        </button>
+        <button class="nav-btn" data-page="referral">
+            <i class="fas fa-users"></i> Referral
+        </button>
+    </nav>
+    
+    <main>
+        <!-- Home Page -->
+        <div class="page active" id="home">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value" id="balance">$0.00</div>
+                    <div class="stat-label">Balance</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="total-earnings">$0.00</div>
+                    <div class="stat-label">Total Earnings</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="total-referrals">0</div>
+                    <div class="stat-label">Referrals</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="ads-watched">0</div>
+                    <div class="stat-label">Ads Watched</div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3 class="card-title"><i class="fas fa-coins"></i> Earn Money</h3>
+                <p>Watch ads to earn $0.0005 per ad. Click the button below to start earning!</p>
+                <button class="btn btn-success" id="earn-btn">
+                    <i class="fas fa-play-circle"></i> Earn Money ($0.0005)
+                </button>
+                <div class="ad-container" id="ad-container">
+                    <i class="fas fa-ad" style="font-size: 2rem; color: #6c5ce7;"></i>
+                    <p>Ad will load here when you click Earn Money</p>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3 class="card-title"><i class="fas fa-bolt"></i> Quick Actions</h3>
+                <button class="btn btn-secondary" id="withdraw-btn">
+                    <i class="fas fa-wallet"></i> Withdraw Earnings
+                </button>
+                <button class="btn btn-warning" id="referral-btn">
+                    <i class="fas fa-user-plus"></i> Invite Friends
+                </button>
+            </div>
+        </div>
+        
+        <!-- Withdraw Page -->
+        <div class="page" id="withdraw">
+            <div class="card">
+                <h3 class="card-title"><i class="fas fa-money-bill-wave"></i> Withdraw Earnings</h3>
+                <p style="margin-bottom: 1.2rem;">Minimum withdrawal amount: <strong>$5.00</strong></p>
+                
+                <div class="form-group">
+                    <label class="form-label">Available Balance</label>
+                    <input type="text" class="form-control" id="available-balance" value="$0.00" readonly>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Withdrawal Amount ($)</label>
+                    <input type="number" class="form-control" id="withdraw-amount" min="5" step="0.01" placeholder="5.00">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Payment Method</label>
+                    <select class="form-control" id="payment-method">
+                        <option value="usdt">USDT (TRC20)</option>
+                        <option value="paypal">PayPal</option>
+                        <option value="bank">Bank Transfer</option>
+                    </select>
+                </div>
+                
+                <div class="form-group" id="wallet-address-group">
+                    <label class="form-label">Wallet Address</label>
+                    <input type="text" class="form-control" id="wallet-address" placeholder="Enter your TRC20 wallet address">
+                </div>
+                
+                <div class="form-group hidden" id="paypal-email-group">
+                    <label class="form-label">PayPal Email</label>
+                    <input type="email" class="form-control" id="paypal-email" placeholder="Enter your PayPal email">
+                </div>
+                
+                <div class="form-group hidden" id="bank-details-group">
+                    <label class="form-label">Bank Account Number</label>
+                    <input type="text" class="form-control" id="bank-account" placeholder="Enter bank account number">
+                    
+                    <label class="form-label" style="margin-top: 0.8rem;">Bank Name</label>
+                    <input type="text" class="form-control" id="bank-name" placeholder="Enter bank name">
+                </div>
+                
+                <button class="btn btn-success" id="request-withdrawal">
+                    <i class="fas fa-paper-plane"></i> Request Withdrawal
+                </button>
+            </div>
+            
+            <div class="card">
+                <h3 class="card-title"><i class="fas fa-history"></i> Withdrawal History</h3>
+                <div id="withdrawal-history">
+                    <p style="color: var(--text-light);">No withdrawal history yet.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Referral Page -->
+        <div class="page" id="referral">
+            <div class="card">
+                <h3 class="card-title"><i class="fas fa-user-friends"></i> Referral Program</h3>
+                <p>Earn <strong>$0.005</strong> for each friend who joins using your referral link!</p>
+                
+                <div class="referral-box" id="referral-link">
+                    Loading referral link...
+                </div>
+                
+                <button class="btn btn-secondary" id="copy-referral">
+                    <i class="fas fa-copy"></i> Copy Referral Link
+                </button>
+            </div>
+            
+            <div class="card">
+                <h3 class="card-title"><i class="fas fa-chart-line"></i> Referral Stats</h3>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-value" id="referral-earnings">$0.00</div>
+                        <div class="stat-label">Referral Earnings</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="referral-count">0</div>
+                        <div class="stat-label">Total Referrals</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3 class="card-title"><i class="fas fa-info-circle"></i> How It Works</h3>
+                <ol style="padding-left: 1.5rem; margin-bottom: 0;">
+                    <li style="margin-bottom: 0.8rem;">Share your referral link with friends</li>
+                    <li style="margin-bottom: 0.8rem;">They must join using your link</li>
+                    <li style="margin-bottom: 0.8rem;">Earn <strong>$0.005</strong> for each active referral</li>
+                    <li>Withdraw your earnings when you reach <strong>$5.00</strong></li>
+                </ol>
+            </div>
+        </div>
+        
+        <!-- Alert Container (hidden by default) -->
+        <div id="alert-container" style="position: fixed; top: 20px; left: 0; right: 0; padding: 0 1rem; z-index: 1000;"></div>
+    </main>
+    
+    <footer>
+        <p>© 2023 Takaincomexx. All rights reserved.</p>
+    </footer>
+    
+    <!-- Monetag Ads Script -->
+    <script src='//libtl.com/sdk.js' data-zone='9727606' data-sdk='show_9727606'></script>
+    
+    <script>
+        // Main Application
+        class TakaincomeApp {
+            constructor() {
+                this.userData = {
+                    userId: null,
+                    balance: 0,
+                    totalEarnings: 0,
+                    totalReferrals: 0,
+                    adsWatched: 0,
+                    referralEarnings: 0,
+                    withdrawalHistory: []
+                };
+                
+                this.init();
+            }
+            
+            init() {
+                this.loadUserData();
+                this.setupNavigation();
+                this.setupEventListeners();
+                this.updateUI();
+            }
+            
+            loadUserData() {
+                const savedData = localStorage.getItem('takaincomexx_user_data_v2');
+                
+                if (savedData) {
+                    this.userData = JSON.parse(savedData);
+                } else {
+                    // Generate user ID if new user
+                    this.userData.userId = 'user_' + Math.random().toString(36).substr(2, 12);
+                    this.saveUserData();
+                }
+            }
+            
+            saveUserData() {
+                localStorage.setItem('takaincomexx_user_data_v2', JSON.stringify(this.userData));
+            }
+            
+            setupNavigation() {
+                const navBtns = document.querySelectorAll('.nav-btn');
+                const pages = document.querySelectorAll('.page');
+                
+                navBtns.forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        // Remove active class from all buttons and pages
+                        navBtns.forEach(b => b.classList.remove('active'));
+                        pages.forEach(p => p.classList.remove('active'));
+                        
+                        // Add active class to clicked button and corresponding page
+                        btn.classList.add('active');
+                        const pageId = btn.getAttribute('data-page');
+                        document.getElementById(pageId).classList.add('active');
+                    });
+                });
+                
+                // Quick navigation buttons
+                document.getElementById('withdraw-btn').addEventListener('click', () => {
+                    this.showPage('withdraw');
+                });
+                
+                document.getElementById('referral-btn').addEventListener('click', () => {
+                    this.showPage('referral');
+                });
+            }
+            
+            showPage(pageId) {
+                document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+                document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+                
+                document.querySelector(`[data-page="${pageId}"]`).classList.add('active');
+                document.getElementById(pageId).classList.add('active');
+            }
+            
+            setupEventListeners() {
+                // Earn money button
+                document.getElementById('earn-btn').addEventListener('click', () => this.watchAd());
+                
+                // Payment method change
+                document.getElementById('payment-method').addEventListener('change', (e) => {
+                    this.handlePaymentMethodChange(e.target.value);
+                });
+                
+                // Request withdrawal
+                document.getElementById('request-withdrawal').addEventListener('click', () => {
+                    this.requestWithdrawal();
+                });
+                
+                // Copy referral link
+                document.getElementById('copy-referral').addEventListener('click', () => {
+                    this.copyReferralLink();
+                });
+            }
+            
+            handlePaymentMethodChange(method) {
+                document.getElementById('wallet-address-group').classList.add('hidden');
+                document.getElementById('paypal-email-group').classList.add('hidden');
+                document.getElementById('bank-details-group').classList.add('hidden');
+                
+                if (method === 'usdt') {
+                    document.getElementById('wallet-address-group').classList.remove('hidden');
+                } else if (method === 'paypal') {
+                    document.getElementById('paypal-email-group').classList.remove('hidden');
+                } else if (method === 'bank') {
+                    document.getElementById('bank-details-group').classList.remove('hidden');
+                }
+            }
+            
+            watchAd() {
+                const earnBtn = document.getElementById('earn-btn');
+                const adContainer = document.getElementById('ad-container');
+                
+                // Show loading state
+                earnBtn.disabled = true;
+                earnBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Watching Ad...';
+                adContainer.innerHTML = `
+                    <i class="fas fa-ad" style="font-size: 2rem; color: #6c5ce7;"></i>
+                    <p>Ad is playing... please wait.</p>
+                `;
+                
+                // Simulate ad watching (3 seconds)
+                setTimeout(() => {
+                    // Calculate earnings
+                    const earnings = 0.0005;
+                    
+                    // Update user data
+                    this.userData.balance += earnings;
+                    this.userData.totalEarnings += earnings;
+                    this.userData.adsWatched += 1;
+                    
+                    // Save and update UI
+                    this.saveUserData();
+                    this.updateUI();
+                    
+                    // Reset button and ad container
+                    earnBtn.disabled = false;
+                    earnBtn.innerHTML = '<i class="fas fa-play-circle"></i> Earn Money ($0.0005)';
+                    adContainer.innerHTML = `
+                        <i class="fas fa-check-circle" style="font-size: 2rem; color: #00b894;"></i>
+                        <p>Ad completed! You earned $${earnings.toFixed(4)}</p>
+                    `;
+                    
+                    // Show success message
+                    this.showAlert('Ad Completed', `You earned $${earnings.toFixed(4)} for watching the ad.`, 'success');
+                    
+                    // Reset ad container after 3 seconds
+                    setTimeout(() => {
+                        adContainer.innerHTML = `
+                            <i class="fas fa-ad" style="font-size: 2rem; color: #6c5ce7;"></i>
+                            <p>Ad will load here when you click Earn Money</p>
+                        `;
+                    }, 3000);
+                }, 3000);
+            }
+            
+            requestWithdrawal() {
+                const amount = parseFloat(document.getElementById('withdraw-amount').value);
+                const method = document.getElementById('payment-method').value;
+                
+                // Validate amount
+                if (isNaN(amount) || amount <= 0) {
+                    this.showAlert('Invalid Amount', 'Please enter a valid withdrawal amount.', 'error');
+                    return;
+                }
+                
+                if (amount < 5) {
+                    this.showAlert('Minimum Amount', 'Minimum withdrawal amount is $5.00.', 'error');
+                    return;
+                }
+                
+                if (amount > this.userData.balance) {
+                    this.showAlert('Insufficient Balance', 'You don\'t have enough balance for this withdrawal.', 'error');
+                    return;
+                }
+                
+                // Validate payment details
+                let details = {};
+                let isValid = true;
+                let errorMessage = '';
+                
+                if (method === 'usdt') {
+                    const address = document.getElementById('wallet-address').value.trim();
+                    if (!address) {
+                        isValid = false;
+                        errorMessage = 'Please enter your USDT wallet address.';
+                    } else {
+                        details = { address };
+                    }
+                } else if (method === 'paypal') {
+                    const email = document.getElementById('paypal-email').value.trim();
+                    if (!email || !email.includes('@')) {
+                        isValid = false;
+                        errorMessage = 'Please enter a valid PayPal email address.';
+                    } else {
+                        details = { email };
+                    }
+                } else if (method === 'bank') {
+                    const account = document.getElementById('bank-account').value.trim();
+                    const name = document.getElementById('bank-name').value.trim();
+                    if (!account || !name) {
+                        isValid = false;
+                        errorMessage = 'Please enter all bank details.';
+                    } else {
+                        details = { account, name };
+                    }
+                }
+                
+                if (!isValid) {
+                    this.showAlert('Validation Error', errorMessage, 'error');
+                    return;
+                }
+                
+                // Create withdrawal record
+                const withdrawal = {
+                    id: 'wd_' + Math.random().toString(36).substr(2, 8),
+                    amount: amount,
+                    method: method,
+                    details: details,
+                    date: new Date().toISOString(),
+                    status: 'pending'
+                };
+                
+                // Update user data
+                this.userData.balance -= amount;
+                this.userData.withdrawalHistory.unshift(withdrawal);
+                this.saveUserData();
+                this.updateUI();
+                
+                // Reset form
+                document.getElementById('withdraw-amount').value = '';
+                if (method === 'usdt') document.getElementById('wallet-address').value = '';
+                if (method === 'paypal') document.getElementById('paypal-email').value = '';
+                if (method === 'bank') {
+                    document.getElementById('bank-account').value = '';
+                    document.getElementById('bank-name').value = '';
+                }
+                
+                // Show success message
+                this.showAlert('Withdrawal Requested', `Your withdrawal request for $${amount.toFixed(2)} has been submitted. It will be processed within 24-48 hours.`, 'success');
+            }
+            
+            copyReferralLink() {
+                const referralLink = document.getElementById('referral-link').textContent;
+                
+                navigator.clipboard.writeText(referralLink).then(() => {
+                    this.showAlert('Copied!', 'Referral link copied to clipboard.', 'success');
+                }).catch(err => {
+                    this.showAlert('Error', 'Could not copy referral link. Please try again.', 'error');
+                });
+            }
+            
+            updateUI() {
+                // Update balance and stats
+                document.getElementById('balance').textContent = `$${this.userData.balance.toFixed(4)}`;
+                document.getElementById('total-earnings').textContent = `$${this.userData.totalEarnings.toFixed(4)}`;
+                document.getElementById('total-referrals').textContent = this.userData.totalReferrals;
+                document.getElementById('ads-watched').textContent = this.userData.adsWatched;
+                document.getElementById('available-balance').value = `$${this.userData.balance.toFixed(4)}`;
+                document.getElementById('referral-earnings').textContent = `$${this.userData.referralEarnings.toFixed(4)}`;
+                document.getElementById('referral-count').textContent = this.userData.totalReferrals;
+                
+                // Update referral link
+                document.getElementById('referral-link').textContent = `https://t.me/Takaincomexx_bot?start=${this.userData.userId}`;
+                
+                // Update withdrawal history
+                this.updateWithdrawalHistory();
+            }
+            
+            updateWithdrawalHistory() {
+                const historyContainer = document.getElementById('withdrawal-history');
+                
+                if (this.userData.withdrawalHistory.length === 0) {
+                    historyContainer.innerHTML = '<p style="color: var(--text-light);">No withdrawal history yet.</p>';
+                    return;
+                }
+                
+                let html = '';
+                this.userData.withdrawalHistory.forEach(wd => {
+                    let statusClass = '';
+                    if (wd.status === 'completed') statusClass = 'status-completed';
+                    else if (wd.status === 'failed') statusClass = 'status-failed';
+                    else statusClass = 'status-pending';
+                    
+                    html += `
+                        <div class="history-item">
+                            <div>
+                                <div class="history-amount">$${wd.amount.toFixed(2)}</div>
+                                <div style="font-size: 0.8rem; color: var(--text-light);">
+                                    ${new Date(wd.date).toLocaleDateString()} • ${wd.method.toUpperCase()}
+                                </div>
+                            </div>
+                            <div class="history-status ${statusClass}">
+                                ${wd.status.charAt(0).toUpperCase() + wd.status.slice(1)}
+                            </div>
+                        </div>
+                    `;
+                });
+                
+                historyContainer.innerHTML = html;
+            }
+            
+            showAlert(title, message, type) {
+                const alertContainer = document.getElementById('alert-container');
+                const alertDiv = document.createElement('div');
+                alertDiv.className = `alert alert-${type}`;
+                alertDiv.innerHTML = `
+                    <strong>${title}</strong><br>
+                    ${message}
+                `;
+                
+                alertContainer.appendChild(alertDiv);
+                
+                // Remove alert after 5 seconds
+                setTimeout(() => {
+                    alertDiv.style.opacity = '0';
+                    setTimeout(() => {
+                        alertDiv.remove();
+                    }, 300);
+                }, 5000);
+            }
+            
+            // For testing purposes
+            simulateReferral() {
+                const earnings = 0.005;
+                this.userData.totalReferrals += 1;
+                this.userData.referralEarnings += earnings;
+                this.userData.balance += earnings;
+                this.userData.totalEarnings += earnings;
+                this.saveUserData();
+                this.updateUI();
+                this.showAlert('New Referral!', `You earned $${earnings.toFixed(3)} from a new referral!`, 'success');
+            }
+        }
+        
+        // Initialize the app when DOM is loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            window.app = new TakaincomeApp();
+        });
+    </script>
+</body>
+</html>
